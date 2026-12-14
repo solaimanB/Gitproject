@@ -20,7 +20,7 @@
 
             decimal subtotaalNaKorting = subtotaal - kortingBedrag;
             decimal btwBedrag = BerekenBtw(subtotaalNaKorting);
-            decimal totaalBedrag = subtotaalNaKorting + btwBedrag;
+            decimal totaalBedrag = BerekenTeBetalenBedrag(subtotaalNaKorting, btwBedrag);
 
             Console.WriteLine();
             Console.WriteLine("==========================");
@@ -59,6 +59,11 @@
         static decimal BerekenBtw(decimal bedragNaKorting)
         {
             return bedragNaKorting * 0.21m;
+        }
+
+        static decimal BerekenTeBetalenBedrag(decimal bedragNaKorting, decimal btwBedrag)
+        {
+            return bedragNaKorting + btwBedrag;
         }
     }
 }
