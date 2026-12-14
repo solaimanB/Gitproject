@@ -35,14 +35,14 @@
             Console.WriteLine("==========================");
             Console.WriteLine("         KASSABON");
             Console.WriteLine("==========================");
-            Console.WriteLine("Product: " + a);
-            Console.WriteLine("Prijs per stuk: " + c.ToString("C"));
-            Console.WriteLine("Aantal: " + b);
-            Console.WriteLine("Subtotaal: " + d.ToString("C"));
-            Console.WriteLine("Korting: " + y.ToString("C"));
-            Console.WriteLine("BTW: " + c.ToString("C"));
+            Console.WriteLine("Product: " + productName);
+            Console.WriteLine("Prijs per stuk: " + pricePerItem.ToString("C"));
+            Console.WriteLine("Aantal: " + quantity);
+            Console.WriteLine("Subtotaal: " + subtotal.ToString("C"));
+            Console.WriteLine("Korting: " + korting.ToString("C"));
+            Console.WriteLine("BTW: " + vatAmount.ToString("C"));
             Console.WriteLine("--------------------------");
-            Console.WriteLine("Te betalen: " + c.ToString("C"));
+            Console.WriteLine("Te betalen: " + total.ToString("C"));
             Console.WriteLine("==========================");
         }
     }
