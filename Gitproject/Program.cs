@@ -2,6 +2,12 @@
 {
     internal class Program
     {
+        private const decimal KortingGrensHoog = 100m;
+        private const decimal KortingGrensLaag = 50m;
+        private const decimal KortingPercentageHoog = 0.10m;
+        private const decimal KortingPercentageLaag = 0.05m;
+        private const decimal BtwPercentage = 0.21m;
+
         static void Main(string[] args)
         {
             Console.WriteLine("=== Kassa ===");
@@ -32,13 +38,13 @@
 
         static decimal BerekenKorting(decimal subtotaal)
         {
-            if (subtotaal >= 100)
+            if (subtotaal >= KortingGrensHoog)
             {
-                return subtotaal * 0.10m;
+                return subtotaal * KortingPercentageHoog;
             }
-            else if (subtotaal >= 50)
+            else if (subtotaal >= KortingGrensLaag)
             {
-                return subtotaal * 0.05m;
+                return subtotaal * KortingPercentageLaag;
             }
 
             return 0;
@@ -46,7 +52,7 @@
 
         static decimal BerekenBtw(decimal bedragNaKorting)
         {
-            return bedragNaKorting * 0.21m;
+            return bedragNaKorting * BtwPercentage;
         }
 
         static decimal BerekenTeBetalenBedrag(decimal bedragNaKorting, decimal btwBedrag)
