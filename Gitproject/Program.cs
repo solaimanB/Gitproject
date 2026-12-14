@@ -16,16 +16,7 @@
             int aantal = int.Parse(Console.ReadLine() ?? "");
 
             decimal subtotaal = BerekenSubtotaal(prijsPerStuk, aantal);
-            decimal kortingBedrag = 0;
-
-            if (subtotaal >= 100)
-            {
-                kortingBedrag = subtotaal * 0.10m;
-            }
-            else if (subtotaal >= 50)
-            {
-                kortingBedrag = subtotaal * 0.05m;
-            }
+            decimal kortingBedrag = BerekenKorting(subtotaal);
 
             decimal subtotaalNaKorting = subtotaal - kortingBedrag;
             decimal btwBedrag = subtotaalNaKorting * 0.21m;
@@ -50,5 +41,19 @@
         {
             return prijsPerStuk * aantal;
         }
+
+        static decimal BerekenKorting(decimal subtotaal)
+        {
+            if (subtotaal >= 100)
+            {
+                return subtotaal * 0.10m;
+            }
+            else if (subtotaal >= 50)
+            {
+                return subtotaal * 0.05m;
+            }
+
+            return 0;
+        }
     }
-}   
+}  
