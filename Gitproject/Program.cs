@@ -15,11 +15,8 @@
             Console.Write("Productnaam: ");
             string productNaam = Console.ReadLine() ?? "";
 
-            Console.Write("Prijs per stuk: ");
-            decimal prijsPerStuk = decimal.Parse(Console.ReadLine() ?? "");
-
-            Console.Write("Aantal: ");
-            int aantal = int.Parse(Console.ReadLine() ?? "");
+            decimal prijsPerStuk = LeesGeldigePrijs("Prijs per stuk: ");
+            int aantal = LeesGeldigAantal("Aantal: ");
 
             decimal subtotaal = BerekenSubtotaal(prijsPerStuk, aantal);
             decimal kortingBedrag = BerekenKorting(subtotaal);
@@ -29,6 +26,38 @@
             decimal totaalBedrag = BerekenTeBetalenBedrag(subtotaalNaKorting, btwBedrag);
 
             ToonKassabon(productNaam, prijsPerStuk, aantal, subtotaal, kortingBedrag, btwBedrag, totaalBedrag);
+        }
+
+        static decimal LeesGeldigePrijs(string melding)
+        {
+            while (true)
+            {
+                Console.Write(melding);
+                string invoer = Console.ReadLine() ?? "";
+
+                if (decimal.TryParse(invoer, out decimal prijs) && prijs >= 0)
+                {
+                    return prijs;
+                }
+
+                Console.WriteLine("Ongeldige prijs. Vul een geldig getal in dat niet negatief is.");
+            }
+        }
+
+        static int LeesGeldigAantal(string melding)
+        {
+            while (true)
+            {
+                Console.Write(melding);
+                string invoer = Console.ReadLine() ?? "";
+
+                if (int.TryParse(invoer, out int aantal) && aantal > 0)
+                {
+                    return aantal;
+                }
+
+                Console.WriteLine("Ongeldig aantal. Vul een heel getal groter dan 0 in.");
+            }
         }
 
         static decimal BerekenSubtotaal(decimal prijsPerStuk, int aantal)
