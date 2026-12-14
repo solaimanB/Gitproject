@@ -7,43 +7,48 @@
             Console.WriteLine("=== Kassa ===");
 
             Console.Write("Productnaam: ");
-            string productName = Console.ReadLine() ?? "";
+            string productNaam = Console.ReadLine() ?? "";
 
             Console.Write("Prijs per stuk: ");
-            decimal pricePerItem = decimal.Parse(Console.ReadLine() ?? "");
+            decimal prijsPerStuk = decimal.Parse(Console.ReadLine() ?? "");
 
             Console.Write("Aantal: ");
-            int quantity = int.Parse(Console.ReadLine() ?? "");
+            int aantal = int.Parse(Console.ReadLine() ?? "");
 
-            decimal subtotal = pricePerItem * quantity;
-            decimal korting = 0;
+            decimal subtotaal = BerekenSubtotaal(prijsPerStuk, aantal);
+            decimal kortingBedrag = 0;
 
-            if (subtotal >= 100)
+            if (subtotaal >= 100)
             {
-                korting = subtotal * 0.10m;
+                kortingBedrag = subtotaal * 0.10m;
             }
-            else if (subtotal >= 50)
+            else if (subtotaal >= 50)
             {
-                korting = subtotal * 0.05m;
+                kortingBedrag = subtotaal * 0.05m;
             }
 
-            decimal kortingSubtotal = subtotal - korting;
-            decimal vatAmount = kortingSubtotal * 0.21m;
-            decimal total = kortingSubtotal + vatAmount;
+            decimal subtotaalNaKorting = subtotaal - kortingBedrag;
+            decimal btwBedrag = subtotaalNaKorting * 0.21m;
+            decimal totaalBedrag = subtotaalNaKorting + btwBedrag;
 
             Console.WriteLine();
             Console.WriteLine("==========================");
             Console.WriteLine("         KASSABON");
             Console.WriteLine("==========================");
-            Console.WriteLine("Product: " + productName);
-            Console.WriteLine("Prijs per stuk: " + pricePerItem.ToString("C"));
-            Console.WriteLine("Aantal: " + quantity);
-            Console.WriteLine("Subtotaal: " + subtotal.ToString("C"));
-            Console.WriteLine("Korting: " + korting.ToString("C"));
-            Console.WriteLine("BTW: " + vatAmount.ToString("C"));
+            Console.WriteLine("Product: " + productNaam);
+            Console.WriteLine("Prijs per stuk: " + prijsPerStuk.ToString("C"));
+            Console.WriteLine("Aantal: " + aantal);
+            Console.WriteLine("Subtotaal: " + subtotaal.ToString("C"));
+            Console.WriteLine("Korting: " + kortingBedrag.ToString("C"));
+            Console.WriteLine("BTW: " + btwBedrag.ToString("C"));
             Console.WriteLine("--------------------------");
-            Console.WriteLine("Te betalen: " + total.ToString("C"));
+            Console.WriteLine("Te betalen: " + totaalBedrag.ToString("C"));
             Console.WriteLine("==========================");
+        }
+
+        static decimal BerekenSubtotaal(decimal prijsPerStuk, int aantal)
+        {
+            return prijsPerStuk * aantal;
         }
     }
 }   
