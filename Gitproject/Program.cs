@@ -16,34 +16,34 @@
             int quantity = int.Parse(Console.ReadLine() ?? "");
 
             decimal subtotal = pricePerItem * quantity;
-            decimal discount = 0;
+            decimal korting = 0;
 
             if (subtotal >= 100)
             {
-                discount = subtotal * 0.10m;
+                korting = subtotal * 0.10m;
             }
             else if (subtotal >= 50)
             {
-                discount = subtotal * 0.05m;
+                korting = subtotal * 0.05m;
             }
 
-            decimal discountedSubtotal = subtotal - discount;
-            decimal vat = discountedSubtotal * 0.21m;
-            decimal total = discountedSubtotal + vat;
+            decimal kortingSubtotal = subtotal - korting;
+            decimal vatAmount = kortingSubtotal * 0.21m;
+            decimal total = kortingSubtotal + vatAmount;
 
             Console.WriteLine();
             Console.WriteLine("==========================");
             Console.WriteLine("         KASSABON");
             Console.WriteLine("==========================");
-            Console.WriteLine("Product: " + productName);
-            Console.WriteLine("Prijs per stuk: " + pricePerItem.ToString("C"));
-            Console.WriteLine("Aantal: " + quantity);
-            Console.WriteLine("Subtotaal: " + subtotal.ToString("C"));
-            Console.WriteLine("Korting: " + discount.ToString("C"));
-            Console.WriteLine("BTW: " + vat.ToString("C"));
+            Console.WriteLine("Product: " + a);
+            Console.WriteLine("Prijs per stuk: " + c.ToString("C"));
+            Console.WriteLine("Aantal: " + b);
+            Console.WriteLine("Subtotaal: " + d.ToString("C"));
+            Console.WriteLine("Korting: " + y.ToString("C"));
+            Console.WriteLine("BTW: " + c.ToString("C"));
             Console.WriteLine("--------------------------");
-            Console.WriteLine("Te betalen: " + total.ToString("C"));
+            Console.WriteLine("Te betalen: " + c.ToString("C"));
             Console.WriteLine("==========================");
         }
     }
-}
+}   
